@@ -1,0 +1,165 @@
+import React, { useState } from "react";
+import { motion } from "framer-motion";
+import { Mail, Phone, MapPin, Send } from "lucide-react";
+import { Button } from "./button";
+import { useToast } from "./use-toast";
+
+const Contact = () => {
+  const { toast } = useToast();
+
+  const [formData, setFormData] = useState({
+    name: "",
+    message: "",
+  });
+
+  const handleChange = (e) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    const texto = `Hola! Mi nombre es ${formData.name}.
+    Mensaje: ${formData.message}`;
+
+    const numeroWhatsApp = "54900000000";
+
+    window.open(
+      `https://wa.me/${+543804699955}?text=${encodeURIComponent(texto)}`,
+      "_blank"
+    );
+
+    toast({
+      title: "¡Mensaje enviado!",
+      description: "Abrimos WhatsApp para continuar la conversación.",
+    });
+
+    setFormData({ name: "", message: "" });
+  };
+
+  return (
+    <section id="contacto" className="py-20 bg-gradient-to-br from-black via-[#020617] to-black">
+      <div className="container mx-auto px-4">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="text-center mb-16"
+        >
+          <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
+            Contáctanos
+          </h2>
+          <p className="text-xl text-gray-300 max-w-2xl mx-auto">
+            Estamos listos para proteger lo que más te importa.
+          </p>
+        </motion.div>
+
+        <div className="grid md:grid-cols-2 gap-12 max-w-6xl mx-auto">
+          {/* INFO */}
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+          >
+            <div className="space-y-8">
+              <div className="flex items-start space-x-4">
+                <div className="bg-yellow-500/15 p-3 rounded-lg border border-yellow-400/40">
+                  <Phone className="w-6 h-6 text-yellow-400" />
+                </div>
+                <div>
+                  <h3 className="font-bold text-white mb-1">Teléfono</h3>
+                  <p className="text-gray-300">+54 3804-699955</p>
+                </div>
+              </div>
+
+              <div className="flex items-start space-x-4">
+                <div className="bg-yellow-500/15 p-3 rounded-lg border border-yellow-400/40">
+                  <Mail className="w-6 h-6 text-yellow-400" />
+                </div>
+                <div>
+                  <h3 className="font-bold text-white mb-1">Email</h3>
+                  <p className="text-gray-300">guardiandeacero.srl@gmail.com</p>
+                </div>
+              </div>
+
+              <div className="flex items-start space-x-4">
+                <div className="bg-yellow-500/15 p-3 rounded-lg border border-yellow-400/40">
+                  <MapPin className="w-6 h-6 text-yellow-400" />
+                </div>
+                <div>
+                  <h3 className="font-bold text-white mb-1">Dirección</h3>
+                  <p className="text-gray-300">Calle, Pueyrredon 81</p>
+                  <p className="text-gray-300">La Rioja, Argentina</p>
+                </div>
+              </div>
+
+              <div className="bg-[#050816] p-8 rounded-2xl text-white border border-yellow-500/30 shadow-lg">
+                <h3 className="text-2xl font-bold mb-4">Horario de Atención</h3>
+                <p className="mb-2">Lunes - Viernes: 8:00 a 12:30 hs</p>
+                <p className="mb-2">Sábados: 9:00 a 12:30 hs</p>
+                <p className="font-semibold mt-4 text-yellow-300">
+                  Emergencias: 24/7
+                </p>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* FORM */}
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+          >
+            <form
+              onSubmit={handleSubmit}
+              className="bg-[#050816] p-8 rounded-2xl shadow-xl border border-yellow-500/30"
+            >
+              <div className="space-y-6">
+                <div>
+                  <label className="block text-sm font-semibold text-gray-200 mb-2">
+                    Nombre Completo
+                  </label>
+                  <input
+                    type="text"
+                    name="name"
+                    value={formData.name}
+                    onChange={handleChange}
+                    required
+                    className="input"
+                    placeholder="Tu nombre"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-semibold text-gray-200 mb-2">
+                    Mensaje
+                  </label>
+                  <textarea
+                    name="message"
+                    value={formData.message}
+                    onChange={handleChange}
+                    required
+                    rows="4"
+                    className="input resize-none"
+                    placeholder="Contanos tus necesidades de seguridad..."
+                  ></textarea>
+                </div>
+
+                <Button
+                  type="submit"
+                  className="w-full bg-yellow-500 hover:bg-yellow-400 text-lg py-6 text-black font-semibold"
+                >
+                  Enviar Mensaje por WhatsApp
+                  <Send className="ml-2 w-5 h-5" />
+                </Button>
+              </div>
+            </form>
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default Contact;
+
